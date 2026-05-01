@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import {
-  Hexagon,
+  HardHat,
   Download,
   ChevronDown,
   CheckCircle2,
@@ -21,7 +21,8 @@ import {
   Linkedin,
   Twitter,
   Facebook,
-  Instagram
+  Instagram,
+  Users
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -65,7 +66,7 @@ export default function Home() {
   function onSubmit(data: z.infer<typeof contactSchema>) {
     toast({
       title: "Message Sent Successfully",
-      description: "Thank you for contacting Al-Majd. We will get back to you shortly.",
+      description: "Thank you for contacting Multi Support. We will get back to you shortly.",
     });
     form.reset();
   }
@@ -113,9 +114,10 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollTo("#home")}>
-              <Hexagon className="h-8 w-8 text-primary" strokeWidth={2.5} />
-              <span className="text-xl md:text-2xl font-bold tracking-tight">ALMAJD</span>
+            <div className="flex items-center cursor-pointer" onClick={() => scrollTo("#home")}>
+              <div className="bg-white rounded-md px-2 py-1">
+                <img src="/company-logo.png" alt="Multi Support Logo" className="h-9 w-auto object-contain" style={{ maxWidth: "180px" }} />
+              </div>
             </div>
 
             {/* Desktop Nav */}
@@ -194,7 +196,7 @@ export default function Home() {
               <span className="block text-primary mt-2">Contracting Solutions</span>
             </h1>
             <p className="text-lg md:text-2xl text-foreground/70 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-              Delivering excellence in transport, civil works, and industrial services across the Gulf region. Built on safety, driven by quality.
+              Multi Support General Contracting Company — Quality | Safety | Reliability. Serving Al Jubail and the Gulf region. <span className="text-primary font-medium">Together We Thrive.</span>
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg" className="h-14 px-8 text-base bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto" onClick={() => scrollTo("#contact")}>
@@ -254,24 +256,24 @@ export default function Home() {
               className="space-y-6"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-2">
-                <Hexagon className="h-4 w-4" /> About Al-Majd
+                <HardHat className="h-4 w-4" /> About Multi Support
               </div>
               <h2 className="text-3xl md:text-5xl font-bold leading-tight">
-                Building the Future of <br className="hidden md:block"/> Saudi Infrastructure
+                Building the Present, <br className="hidden md:block"/> Constructing the Future
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Based in Riyadh, Al-Majd Transport & Contracting Co. is a premier partner for the region's most demanding industrial, commercial, and civil projects. We serve the oil & gas, construction, and manufacturing sectors with unwavering commitment to safety, precision, and reliability.
+                Multi Support General Contracting Company is a trusted partner for the region's most demanding industrial, commercial, and civil projects. Based in Al Jubail, Saudi Arabia, we serve the oil & gas, construction, and manufacturing sectors with an unwavering commitment to Quality, Safety, and Reliability.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Whether moving heavy equipment across the Kingdom or constructing state-of-the-art facilities, our specialized teams deliver results that exceed expectations.
+                Whether moving heavy equipment, constructing state-of-the-art facilities, or installing enterprise-grade CCTV systems, our specialized teams deliver results that exceed expectations — together we thrive.
               </p>
               
               <div className="grid sm:grid-cols-2 gap-4 pt-6">
                 {[
-                  "15+ Years Industry Experience",
-                  "ISO Certified Safety Standards",
-                  "Quality-First Delivery",
-                  "Specialized Technical Team"
+                  "Quality | Safety | Reliability",
+                  "VAT Registered — 314562192100003",
+                  "CR No. 7053368804",
+                  "Chamber of Commerce Member"
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle2 className="h-6 w-6 text-primary shrink-0" />
@@ -288,11 +290,11 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="aspect-[4/3] rounded-xl overflow-hidden relative">
+              <div className="aspect-[4/3] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-4 shadow-2xl">
                 <img 
-                  src="/images/worker_5.jpg" 
-                  alt="Professional Site Work" 
-                  className="w-full h-full object-cover"
+                  src="/company-logo.png" 
+                  alt="Multi Support General Contracting Company" 
+                  className="w-full h-full object-contain"
                 />
                 <div className="absolute inset-0 border-2 border-primary/20 rounded-xl m-4 pointer-events-none" />
               </div>
@@ -358,7 +360,7 @@ export default function Home() {
               { title: "Fast Delivery", desc: "Optimized routing and execution.", icon: ArrowRight },
               { title: "Trusted & Secure", desc: "Fully insured and compliant.", icon: ShieldAlert },
               { title: "24/7 Support", desc: "Always available dispatch.", icon: Phone },
-              { title: "Professional Team", desc: "Highly trained personnel.", icon: Hexagon },
+              { title: "Professional Team", desc: "Highly trained personnel.", icon: Users },
             ].map((feature, i) => (
               <div key={i} className="flex flex-col items-center text-center p-6 rounded-lg bg-card/50 border border-border/50">
                 <feature.icon className="h-8 w-8 text-primary mb-4" />
@@ -473,9 +475,9 @@ export default function Home() {
               viewport={{ once: true }}
               variants={fadeInUp}
             >
-              <h2 className="text-3xl md:text-5xl font-bold mb-6">Let's Discuss Your Next Project</h2>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">Get in Touch with Multi Support</h2>
               <p className="text-lg text-muted-foreground mb-10">
-                Reach out to our team of experts for inquiries, quotes, or support. We operate 24/7 to keep your business moving.
+                Reach out to our team for inquiries, quotes, or support. We operate 24/7 to keep your projects moving.
               </p>
 
               <div className="space-y-8 mb-12">
@@ -485,7 +487,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg mb-1">Head Office</h4>
-                    <p className="text-muted-foreground">King Fahd Road, Al Olaya<br/>Riyadh 12211, Saudi Arabia</p>
+                    <p className="text-muted-foreground">Behind Hilton Garden King Faisal Ibn Abd Aziz,<br/>Near Jubail City Center, Al Jubail 35514<br/>Saudi Arabia</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -494,7 +496,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg mb-1">Phone</h4>
-                    <p className="text-muted-foreground">+966 11 400 0000<br/>+966 50 000 0000 (24/7 Dispatch)</p>
+                    <p className="text-muted-foreground">+966 13 XXX XXXX<br/>24/7 Dispatch Available</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -503,7 +505,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg mb-1">Email</h4>
-                    <p className="text-muted-foreground">info@almajd-contracting.com<br/>sales@almajd-contracting.com</p>
+                    <p className="text-muted-foreground">info@multisupport-sa.com<br/>sales@multisupport-sa.com</p>
                   </div>
                 </div>
               </div>
@@ -592,12 +594,13 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-6">
-                <Hexagon className="h-8 w-8 text-primary" strokeWidth={2.5} />
-                <span className="text-2xl font-bold tracking-tight">ALMAJD</span>
+              <div className="mb-6">
+                <div className="bg-white rounded-lg px-4 py-2 inline-block">
+                  <img src="/company-logo.png" alt="Multi Support" className="h-16 w-auto object-contain" />
+                </div>
               </div>
               <p className="text-muted-foreground max-w-sm mb-6">
-                Reliable transport, civil works, and industrial services across the Gulf region. Built on safety, driven by quality.
+                Multi Support General Contracting Company — delivering Quality, Safety, and Reliability across Al Jubail and the Gulf region. Together We Thrive.
               </p>
               <div className="flex gap-4">
                 <a href="#" className="h-10 w-10 rounded-full bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
@@ -646,7 +649,7 @@ export default function Home() {
           </div>
 
           <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <p>© {new Date().getFullYear()} Al-Majd Transport & Contracting Co. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Multi Support General Contracting Company. All rights reserved. CR: 7053368804</p>
             <div className="flex gap-6">
               <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
