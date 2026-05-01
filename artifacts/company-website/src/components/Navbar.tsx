@@ -22,12 +22,10 @@ export default function Navbar() {
   return (
     <nav style={{ backgroundColor: "#0D2244" }} className="fixed top-0 left-0 right-0 z-50 shadow-md">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex items-center cursor-pointer" onClick={() => navigate("/")}>
-            <div className="bg-white rounded px-2 py-1">
-              <img src="/ms-logo.png" alt="Multi Support" className="h-9 w-auto object-contain" style={{ maxWidth: "160px" }} />
-            </div>
+            <img src="/ms-logo-transparent.png" alt="Multi Support" className="h-16 w-auto object-contain" style={{ maxWidth: "220px" }} />
           </div>
 
           {/* Desktop Links */}
@@ -69,6 +67,9 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {isMobileOpen && (
         <div style={{ backgroundColor: "#0D2244" }} className="md:hidden border-t border-blue-800 px-4 py-4 flex flex-col gap-3">
+          <div className="mb-2">
+            <img src="/ms-logo-transparent.png" alt="Multi Support" className="h-12 w-auto object-contain" style={{ maxWidth: "180px" }} />
+          </div>
           {navLinks.map((link) => (
             <button
               key={link.name}

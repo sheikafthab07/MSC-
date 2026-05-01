@@ -25,9 +25,9 @@ export default function AboutUs() {
             transition={{ duration: 0.6 }}
           >
             <img
-              src="/ms-logo.png"
+              src="/ms-logo-transparent.png"
               alt="Multi Support General Contracting Company"
-              className="h-32 w-auto mx-auto mb-8 object-contain"
+              className="h-36 w-auto mx-auto mb-8 object-contain"
             />
             <p className="text-gray-700 text-base md:text-lg leading-relaxed">
               <span className="font-bold">Multi Support General Contracting Company</span> is a trusted name in the
