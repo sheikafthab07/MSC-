@@ -73,7 +73,7 @@ export default function Home() {
       <Navbar />
 
       {/* ── HERO — worker photo grid ───────────────────────────────── */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
         {/* Photo grid background */}
         <div className="absolute inset-0 grid grid-cols-4 grid-rows-4 gap-0.5">
           {workerPhotos.map((src, i) => (

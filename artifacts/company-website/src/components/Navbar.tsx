@@ -22,10 +22,19 @@ export default function Navbar() {
   return (
     <nav style={{ backgroundColor: "#0D2244" }} className="fixed top-0 left-0 right-0 z-50 shadow-md">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-24">
           {/* Logo */}
-          <div className="flex items-center cursor-pointer" onClick={() => navigate("/")}>
-            <img src="/ms-logo-transparent.png" alt="Multi Support" className="h-16 w-auto object-contain" style={{ maxWidth: "220px" }} />
+          <div
+            className="flex items-center cursor-pointer rounded-xl px-3 py-2"
+            style={{ backgroundColor: "rgba(255,255,255,0.96)" }}
+            onClick={() => navigate("/")}
+          >
+            <img
+              src="/ms-logo-transparent.png"
+              alt="Multi Support"
+              className="h-16 w-auto object-contain"
+              style={{ maxWidth: "240px" }}
+            />
           </div>
 
           {/* Desktop Links */}

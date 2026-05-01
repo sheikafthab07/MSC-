@@ -15,7 +15,17 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
           {/* Logo */}
           <div className="md:col-span-1">
-            <img src="/ms-logo-transparent.png" alt="Multi Support" className="h-14 w-auto object-contain mb-4" style={{ maxWidth: "180px" }} />
+            <div
+              className="inline-flex items-center rounded-xl px-4 py-3 mb-4"
+              style={{ backgroundColor: "rgba(255,255,255,0.96)" }}
+            >
+              <img
+                src="/ms-logo-transparent.png"
+                alt="Multi Support"
+                className="h-16 w-auto object-contain"
+                style={{ maxWidth: "220px" }}
+              />
+            </div>
           </div>
 
           {/* Quick Links */}

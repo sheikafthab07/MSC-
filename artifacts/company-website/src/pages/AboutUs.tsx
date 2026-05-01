@@ -17,7 +17,7 @@ export default function AboutUs() {
       <Navbar />
 
       {/* ── COMPANY INTRO ──────────────────────────────────────────── */}
-      <section className="bg-white pt-24 pb-16">
+      <section className="bg-white pt-28 pb-16">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
