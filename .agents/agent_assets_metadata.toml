@@ -1,0 +1,74 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "7PZiN92ciFG49RGbgqIrU"
+uri = "file://artifacts/company-website/public/images/worker_1.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "kpn1ILH4QBORv_OHv8zUF"
+uri = "file://artifacts/company-website/public/images/worker_2.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "w5Cb-xivj4_rQ0xjBRvL6"
+uri = "file://artifacts/company-website/public/images/worker_3.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "AhW8IsNan5UwSn31Fmyui"
+uri = "file://artifacts/company-website/public/images/worker_4.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "5-koUA-FD3O4lvInnLuLP"
+uri = "file://artifacts/company-website/public/images/worker_5.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "bjduFd6qTholX8Wspqk56"
+uri = "file://artifacts/company-website/public/images/worker_6.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "8or7MKukHDD0YV5ztSlO7"
+uri = "file://artifacts/company-website/public/images/worker_7.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "UoE0EK1pSC-qY-zi_1IuA"
+uri = "file://artifacts/company-website/public/images/worker_8.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "BFL4bRwZWIkn2_ejvaPET"
+uri = "file://artifacts/company-website/public/images/worker_9.jpg"
+type = "image"
+title = "professional construction worker engineer saudi arabia portrait"
+
+[[outputs]]
+id = "NO_UWDvwr5ATbiOAuxtdK"
+uri = "file://artifacts/company-website/public/images/project_1.jpg"
+type = "image"
+title = "construction site project heavy machinery saudi arabia"
+
+[[outputs]]
+id = "EJn3nN-S68xNCpdBtYrOB"
+uri = "file://artifacts/company-website/public/images/project_2.jpg"
+type = "image"
+title = "transport convoy logistics trucks highway"
+
+[[outputs]]
+id = "FjTJTQ5uPD50C2cHuvK7t"
+uri = "file://artifacts/company-website/public/images/project_3.jpg"
+type = "image"
+title = "oil facility refinery petrochemic plant night"
