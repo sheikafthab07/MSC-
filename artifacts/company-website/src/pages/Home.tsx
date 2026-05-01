@@ -1,36 +1,23 @@
-import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  HardHat,
   Download,
-  ChevronDown,
-  CheckCircle2,
-  Truck,
-  Package,
-  Building2,
+  Users,
+  ClipboardList,
   Wrench,
-  Camera,
-  ShieldAlert,
+  CheckCircle2,
   Menu,
   X,
-  MapPin,
-  Phone,
-  Mail,
-  ArrowRight,
-  Linkedin,
-  Twitter,
   Facebook,
   Instagram,
-  Users
+  Twitter,
+  Linkedin,
+  Youtube,
+  ExternalLink,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 
 const contactSchema = z.object({
@@ -40,30 +27,23 @@ const contactSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About Us", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Contact", href: "#contact" },
+];
+
 export default function Home() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { toast } = useToast();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   const form = useForm<z.infer<typeof contactSchema>>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      email: "",
-      message: "",
-    },
+    defaultValues: { name: "", phone: "", email: "", message: "" },
   });
 
-  function onSubmit(data: z.infer<typeof contactSchema>) {
+  function onSubmit() {
     toast({
       title: "Message Sent Successfully",
       description: "Thank you for contacting Multi Support. We will get back to you shortly.",
@@ -71,77 +51,59 @@ export default function Home() {
     form.reset();
   }
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Projects", href: "#projects" },
-    { name: "Industries", href: "#industries" },
-    { name: "Contact", href: "#contact" },
-  ];
-
-  const scrollTo = (id: string) => {
-    const element = document.getElementById(id.replace("#", ""));
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const scrollTo = (href: string) => {
+    const id = href.replace("#", "");
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
     setIsMobileMenuOpen(false);
   };
 
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
   return (
-    <div className="min-h-[100dvh] bg-background text-foreground selection:bg-primary selection:text-primary-foreground font-sans">
-      {/* Navbar */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent ${
-          isScrolled ? "bg-background/95 backdrop-blur-md border-border/50 shadow-sm py-4" : "bg-transparent py-6"
-        }`}
-      >
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center justify-between">
+    <div className="min-h-screen font-sans text-gray-800" style={{ fontFamily: "'Inter', sans-serif" }}>
+
+      {/* ─── NAVBAR ─────────────────────────────────────────────────────── */}
+      <nav style={{ backgroundColor: "#0D2244" }} className="fixed top-0 left-0 right-0 z-50 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <div className="flex items-center cursor-pointer" onClick={() => scrollTo("#home")}>
-              <div className="bg-white rounded-md px-2 py-1">
-                <img src="/company-logo.png" alt="Multi Support Logo" className="h-9 w-auto object-contain" style={{ maxWidth: "180px" }} />
-              </div>
+            <div
+              className="flex items-center cursor-pointer gap-2"
+              onClick={() => scrollTo("#home")}
+            >
+              <img
+                src="/ms-logo.png"
+                alt="Multi Support"
+                className="h-10 w-auto object-contain bg-white rounded px-1"
+              />
             </div>
 
-            {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-8">
-              <div className="flex gap-6">
-                {navLinks.map((link) => (
-                  <button
-                    key={link.name}
-                    onClick={() => scrollTo(link.href)}
-                    className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
-                  >
-                    {link.name}
-                  </button>
-                ))}
-              </div>
-              <Button className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90" size="sm">
+            {/* Desktop Links */}
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <button
+                  key={link.name}
+                  onClick={() => scrollTo(link.href)}
+                  className="text-white text-sm font-medium hover:text-green-400 transition-colors"
+                >
+                  {link.name}
+                </button>
+              ))}
+            </div>
+
+            {/* Company Profile Button */}
+            <div className="hidden md:flex">
+              <button
+                style={{ backgroundColor: "#7BC242" }}
+                className="flex items-center gap-2 text-white text-sm font-semibold px-4 py-2 rounded hover:opacity-90 transition-opacity"
+              >
                 <Download className="h-4 w-4" />
                 Company Profile
-              </Button>
+              </button>
             </div>
 
-            {/* Mobile Menu Toggle */}
+            {/* Mobile Toggle */}
             <button
-              className="lg:hidden text-foreground p-2"
+              className="md:hidden text-white p-2"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -149,511 +111,400 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Mobile Nav Dropdown */}
+        {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-lg p-4 flex flex-col gap-4">
+          <div style={{ backgroundColor: "#0D2244" }} className="md:hidden border-t border-blue-800 px-4 py-4 flex flex-col gap-4">
             {navLinks.map((link) => (
               <button
                 key={link.name}
                 onClick={() => scrollTo(link.href)}
-                className="text-left text-lg font-medium p-2 hover:text-primary transition-colors"
+                className="text-left text-white font-medium py-1 hover:text-green-400 transition-colors"
               >
                 {link.name}
               </button>
             ))}
-            <Button className="gap-2 w-full mt-2" size="sm">
+            <button
+              style={{ backgroundColor: "#7BC242" }}
+              className="flex items-center gap-2 text-white text-sm font-semibold px-4 py-2 rounded w-full justify-center"
+            >
               <Download className="h-4 w-4" />
               Company Profile
-            </Button>
+            </button>
           </div>
         )}
       </nav>
 
-      {/* Hero Section */}
-      <section id="home" className="relative min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden">
-        {/* Photo Grid Background */}
-        <div className="absolute inset-0 z-0 grid grid-cols-3 grid-rows-3 gap-1 opacity-40">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-            <div
-              key={i}
-              className="w-full h-full bg-cover bg-center"
-              style={{ backgroundImage: `url('/images/worker_${i}.jpg')` }}
-            />
-          ))}
+      {/* ─── HERO SECTION ────────────────────────────────────────────────── */}
+      <section
+        id="home"
+        style={{ backgroundColor: "#0D2244" }}
+        className="relative pt-16 min-h-[420px] flex items-center overflow-hidden"
+      >
+        {/* Background image on right side */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80"
+            alt="Construction team"
+            className="w-full h-full object-cover object-center opacity-30"
+          />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #0D2244 40%, rgba(13,34,68,0.6) 100%)" }} />
         </div>
-        {/* Navy Overlay */}
-        <div className="absolute inset-0 z-10 bg-background/85" />
 
-        <div className="container relative z-20 mx-auto px-4 md:px-6 flex flex-col items-center text-center">
+        {/* Diagonal cut bottom */}
+        <div
+          className="absolute bottom-0 left-0 right-0 z-10"
+          style={{
+            height: "60px",
+            background: "white",
+            clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
+          }}
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-28">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="max-w-4xl mx-auto"
+            transition={{ duration: 0.7 }}
+            className="max-w-xl"
           >
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-[1.1] mb-6">
-              <span className="block text-white">Reliable Transport &</span>
-              <span className="block text-primary mt-2">Contracting Solutions</span>
+            <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4">
+              Reliable &amp; Sustainable<br />
+              <span style={{ color: "#7BC242" }}>Construction Solutions</span>
             </h1>
-            <p className="text-lg md:text-2xl text-foreground/70 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-              Multi Support General Contracting Company — Quality | Safety | Reliability. Serving Al Jubail and the Gulf region. <span className="text-primary font-medium">Together We Thrive.</span>
+            <p className="text-blue-200 text-lg mb-8">
+              Delivering excellence in manpower, equipment, civil works, and industrial services.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="h-14 px-8 text-base bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto" onClick={() => scrollTo("#contact")}>
-                Contact Us
-              </Button>
-              <Button size="lg" variant="outline" className="h-14 px-8 text-base border-primary/50 hover:bg-primary/10 w-full sm:w-auto" onClick={() => scrollTo("#projects")}>
-                View Projects
-              </Button>
+            <div className="flex flex-wrap gap-4">
+              <button
+                style={{ backgroundColor: "#7BC242" }}
+                onClick={() => scrollTo("#contact")}
+                className="text-white font-semibold px-6 py-3 rounded hover:opacity-90 transition-opacity"
+              >
+                Get in Touch
+              </button>
+              <button
+                onClick={() => scrollTo("#services")}
+                className="text-white font-semibold px-6 py-3 rounded border border-white hover:bg-white hover:text-blue-900 transition-colors"
+              >
+                Our Services
+              </button>
             </div>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 cursor-pointer"
-          onClick={() => scrollTo("#about")}
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          >
-            <ChevronDown className="h-8 w-8 text-primary opacity-70" />
-          </motion.div>
-        </motion.div>
       </section>
 
-      {/* Stats Bar */}
-      <div className="bg-card border-y border-border py-8 md:py-12 relative z-30">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x-0 md:divide-x divide-border/50">
-            {[
-              { number: "15+", label: "Years Experience" },
-              { number: "500+", label: "Projects Completed" },
-              { number: "200+", label: "Professional Staff" },
-              { number: "24/7", label: "Client Support" },
-            ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center justify-center text-center">
-                <span className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.number}</span>
-                <span className="text-sm md:text-base text-muted-foreground font-medium uppercase tracking-wider">{stat.label}</span>
-              </div>
-            ))}
-          </div>
+      {/* ─── COMPANY INTRO ───────────────────────────────────────────────── */}
+      <section className="bg-white py-16 md:py-20">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <img
+              src="/ms-logo.png"
+              alt="Multi Support General Contracting Company"
+              className="h-32 w-auto mx-auto mb-8 object-contain"
+            />
+            <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+              <span className="font-bold">Multi Support General Contracting Company</span> is a trusted name in the
+              construction and contracting industry, recognized for delivering reliable, cost-effective, and sustainable
+              solutions across various sectors. Based in Al Jubail, Saudi Arabia, we serve the oil &amp; gas,
+              construction, and industrial sectors with an unwavering commitment to Quality, Safety, and Reliability.
+            </p>
+          </motion.div>
         </div>
-      </div>
+      </section>
 
-      {/* About Section */}
-      <section id="about" className="py-24 md:py-32 bg-background relative">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      {/* ─── OUR MISSION ─────────────────────────────────────────────────── */}
+      <section id="about" style={{ backgroundColor: "#F0F0F0" }} className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left: Mission Text */}
             <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeInUp}
-              className="space-y-6"
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-2">
-                <HardHat className="h-4 w-4" /> About Multi Support
-              </div>
-              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
-                Building the Present, <br className="hidden md:block"/> Constructing the Future
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Multi Support General Contracting Company is a trusted partner for the region's most demanding industrial, commercial, and civil projects. Based in Al Jubail, Saudi Arabia, we serve the oil & gas, construction, and manufacturing sectors with an unwavering commitment to Quality, Safety, and Reliability.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Whether moving heavy equipment, constructing state-of-the-art facilities, or installing enterprise-grade CCTV systems, our specialized teams deliver results that exceed expectations — together we thrive.
-              </p>
-              
-              <div className="grid sm:grid-cols-2 gap-4 pt-6">
-                {[
-                  "Quality | Safety | Reliability",
-                  "VAT Registered — 314562192100003",
-                  "CR No. 7053368804",
-                  "Chamber of Commerce Member"
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="h-6 w-6 text-primary shrink-0" />
-                    <span className="font-medium">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative"
             >
-              <div className="aspect-[4/3] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-4 shadow-2xl">
-                <img 
-                  src="/company-logo.png" 
-                  alt="Multi Support General Contracting Company" 
-                  className="w-full h-full object-contain"
-                />
-                <div className="absolute inset-0 border-2 border-primary/20 rounded-xl m-4 pointer-events-none" />
-              </div>
-              
-              {/* Decorative elements */}
-              <div className="absolute -bottom-6 -left-6 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -top-6 -right-6 w-48 h-48 bg-primary/5 rounded-full blur-3xl -z-10" />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="py-24 md:py-32 bg-card relative border-y border-border">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">Comprehensive Industrial Services</h2>
-            <p className="text-lg text-muted-foreground">
-              End-to-end solutions designed for the unique challenges of the Gulf's heavy industries and infrastructure development.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {[
-              { title: "Land Transport", icon: Truck, desc: "Heavy machinery and bulk material transport across the GCC with modern fleet tracking." },
-              { title: "Logistics Solutions", icon: Package, desc: "End-to-end supply chain management, warehousing, and material handling." },
-              { title: "Civil & Structural Work", icon: Building2, desc: "Construction of industrial facilities, foundations, and infrastructural concrete works." },
-              { title: "Mechanical & Electrical", icon: Wrench, desc: "Industrial installation, piping, cabling, and heavy equipment commissioning." },
-              { title: "CCTV Installation", icon: Camera, desc: "Enterprise-grade security systems for oil fields, refineries, and remote sites." },
-              { title: "HSE Compliance", icon: ShieldAlert, desc: "Dedicated health, safety, and environmental oversight for complex industrial sites." },
-            ].map((service, i) => (
-              <motion.div key={i} variants={fadeInUp}>
-                <div className="bg-background border border-border rounded-xl p-8 h-full hover:border-primary/50 transition-all duration-300 group hover:-translate-y-1">
-                  <div className="h-14 w-14 rounded-lg bg-card border border-border flex items-center justify-center mb-6 group-hover:bg-primary/10 transition-colors">
-                    <service.icon className="h-7 w-7 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{service.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Why Choose Us (Light/Alternate bg feel, but we are in dark mode, so using muted) */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { title: "Fast Delivery", desc: "Optimized routing and execution.", icon: ArrowRight },
-              { title: "Trusted & Secure", desc: "Fully insured and compliant.", icon: ShieldAlert },
-              { title: "24/7 Support", desc: "Always available dispatch.", icon: Phone },
-              { title: "Professional Team", desc: "Highly trained personnel.", icon: Users },
-            ].map((feature, i) => (
-              <div key={i} className="flex flex-col items-center text-center p-6 rounded-lg bg-card/50 border border-border/50">
-                <feature.icon className="h-8 w-8 text-primary mb-4" />
-                <h4 className="text-lg font-bold mb-2">{feature.title}</h4>
-                <p className="text-sm text-muted-foreground">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-24 md:py-32 bg-background">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16"
-          >
-            <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-5xl font-bold mb-6">Featured Projects</h2>
-              <p className="text-lg text-muted-foreground">
-                A showcase of our capabilities across the Kingdom. From mega-infrastructure to critical energy sector support.
+              <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ color: "#0D2244" }}>
+                Our Mission
+              </h2>
+              <p className="text-gray-700 text-base leading-relaxed">
+                "To be the industry leader in providing reliable, cost-effective, and sustainable construction and
+                contracting solutions while upholding the highest standards of safety, quality, and client satisfaction."
               </p>
-            </div>
-            <Button variant="outline" className="hidden md:flex">View All Projects</Button>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { img: "project_3.jpg", title: "Industrial Facility Logistics", subtitle: "Riyadh, 2023" },
-              { img: "project_2.jpg", title: "Highway Infrastructure", subtitle: "Eastern Province, 2022" },
-              { img: "project_1.jpg", title: "Oil Field CCTV Network", subtitle: "Dhahran, 2024" },
-            ].map((project, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.2, duration: 0.6 }}
-                className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-card"
-              >
-                <img 
-                  src={`/images/${project.img}`} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-                <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="text-primary font-medium text-sm mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">{project.subtitle}</span>
-                  <h3 className="text-2xl font-bold text-white">{project.title}</h3>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Industries Section */}
-      <section id="industries" className="py-24 bg-card border-y border-border">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12">Industries We Serve</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {[
-              "Oil & Gas",
-              "Construction",
-              "Retail & FMCG",
-              "Chemicals",
-              "Automotive",
-              "Electronics"
-            ].map((industry, i) => (
-              <div key={i} className="bg-background border border-border rounded-lg p-6 flex flex-col items-center justify-center gap-4 hover:border-primary/50 transition-colors">
-                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xl">
-                  {i + 1}
-                </div>
-                <span className="font-semibold text-sm md:text-base">{industry}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Clients Section */}
-      <section className="py-20 bg-background overflow-hidden">
-        <div className="container mx-auto px-4 md:px-6 text-center mb-10">
-          <h2 className="text-2xl font-bold text-muted-foreground uppercase tracking-widest">Our Trusted Clients</h2>
-        </div>
-        <div className="relative w-full flex overflow-x-hidden">
-          <div className="animate-marquee whitespace-nowrap flex items-center gap-12 md:gap-24 px-12">
-            {[...Array(2)].map((_, arrayIndex) => (
-              <div key={arrayIndex} className="flex items-center gap-12 md:gap-24">
-                {["SABIC", "Aramco", "NEOM", "STC", "ACWA Power", "Dar Al Arkan"].map((client, i) => (
-                  <div key={i} className="text-2xl md:text-4xl font-black text-muted-foreground/40 hover:text-muted-foreground transition-colors select-none tracking-tighter">
-                    {client}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-24 md:py-32 bg-card relative">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid lg:grid-cols-2 gap-16">
-            <motion.div 
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-            >
-              <h2 className="text-3xl md:text-5xl font-bold mb-6">Get in Touch with Multi Support</h2>
-              <p className="text-lg text-muted-foreground mb-10">
-                Reach out to our team for inquiries, quotes, or support. We operate 24/7 to keep your projects moving.
-              </p>
-
-              <div className="space-y-8 mb-12">
-                <div className="flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                    <MapPin className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-1">Head Office</h4>
-                    <p className="text-muted-foreground">Behind Hilton Garden King Faisal Ibn Abd Aziz,<br/>Near Jubail City Center, Al Jubail 35514<br/>Saudi Arabia</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                    <Phone className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-1">Phone</h4>
-                    <p className="text-muted-foreground">+966 13 XXX XXXX<br/>24/7 Dispatch Available</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                    <Mail className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-1">Email</h4>
-                    <p className="text-muted-foreground">info@multisupport-sa.com<br/>sales@multisupport-sa.com</p>
-                  </div>
-                </div>
-              </div>
             </motion.div>
 
-            <motion.div 
+            {/* Right: Image with diagonal overlay */}
+            <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-background rounded-2xl p-8 border border-border shadow-lg"
+              className="relative"
             >
-              <h3 className="text-2xl font-bold mb-6">Send us a message</h3>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Full Name</FormLabel>
-                          <FormControl>
-                            <Input placeholder="John Doe" {...field} className="bg-card" />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Phone Number</FormLabel>
-                          <FormControl>
-                            <Input placeholder="+966 5X XXX XXXX" {...field} className="bg-card" />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email Address</FormLabel>
-                        <FormControl>
-                          <Input placeholder="john@company.com" {...field} className="bg-card" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Message</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Tell us about your project requirements..." 
-                            className="min-h-[120px] bg-card" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <Button type="submit" size="lg" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 text-base h-12">
-                    Send Message
-                  </Button>
-                </form>
-              </Form>
+              <div className="relative overflow-hidden rounded-sm" style={{ clipPath: "polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%)" }}>
+                <img
+                  src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80"
+                  alt="Our Mission"
+                  className="w-full h-72 object-cover"
+                />
+              </div>
+              {/* Navy triangle corner */}
+              <div
+                className="absolute bottom-0 right-0 w-24 h-24"
+                style={{
+                  background: "#0D2244",
+                  clipPath: "polygon(100% 0, 100% 100%, 0 100%)",
+                }}
+              />
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-background border-t border-border pt-16 pb-8">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-            <div className="md:col-span-2">
-              <div className="mb-6">
-                <div className="bg-white rounded-lg px-4 py-2 inline-block">
-                  <img src="/company-logo.png" alt="Multi Support" className="h-16 w-auto object-contain" />
+      {/* ─── OUR BUSINESS OBJECTIVES ─────────────────────────────────────── */}
+      <section className="bg-white py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-2xl md:text-3xl font-bold text-center mb-12"
+            style={{ color: "#0D2244" }}
+          >
+            Our Business Objectives
+          </motion.h2>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15 } } }}
+            className="grid md:grid-cols-3 gap-6"
+          >
+            {[
+              {
+                icon: Users,
+                title: "People",
+                desc: "We hire and retain the best talent, providing continuous training and development opportunities.",
+              },
+              {
+                icon: ClipboardList,
+                title: "Procedures",
+                desc: "We ensure our team operates with proper guidance, supervision, and structured procedures.",
+              },
+              {
+                icon: Wrench,
+                title: "Hardware",
+                desc: "We invest in high-quality equipment and maintain operational integrity with a planned, structured approach.",
+              },
+            ].map((item) => (
+              <motion.div
+                key={item.title}
+                variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
+                className="border border-gray-200 rounded-lg p-8 text-center hover:shadow-md transition-shadow"
+              >
+                <div
+                  className="h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-5"
+                  style={{ backgroundColor: "#0D2244" }}
+                >
+                  <item.icon className="h-8 w-8 text-white" />
                 </div>
-              </div>
-              <p className="text-muted-foreground max-w-sm mb-6">
-                Multi Support General Contracting Company — delivering Quality, Safety, and Reliability across Al Jubail and the Gulf region. Together We Thrive.
+                <h3 className="text-lg font-bold mb-3" style={{ color: "#0D2244" }}>
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── OUR COMMITMENTS ─────────────────────────────────────────────── */}
+      <section style={{ backgroundColor: "#D0EDF7" }} className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <h2 className="text-2xl md:text-3xl font-bold mb-12" style={{ color: "#0D2244" }}>
+            Our Commitments
+          </h2>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left: Commitments text */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <p className="text-gray-700 mb-6 leading-relaxed">
+                We are committed to achieving our goals by conducting business responsibly and safely:
               </p>
-              <div className="flex gap-4">
-                <a href="#" className="h-10 w-10 rounded-full bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
-                  <Linkedin className="h-5 w-5" />
-                </a>
-                <a href="#" className="h-10 w-10 rounded-full bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
-                  <Twitter className="h-5 w-5" />
-                </a>
-                <a href="#" className="h-10 w-10 rounded-full bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
-                  <Facebook className="h-5 w-5" />
-                </a>
-                <a href="#" className="h-10 w-10 rounded-full bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
-                  <Instagram className="h-5 w-5" />
-                </a>
+              <div
+                className="rounded-xl p-6 mb-6"
+                style={{ backgroundColor: "#0D2244" }}
+              >
+                {[
+                  "Without harm to people.",
+                  "Without harm to assets.",
+                  "Without harm to the environment.",
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-3 mb-3 last:mb-0">
+                    <CheckCircle2 className="h-5 w-5 shrink-0" style={{ color: "#7BC242" }} />
+                    <span className="text-white font-semibold text-sm">{item}</span>
+                  </div>
+                ))}
               </div>
+              <p className="text-gray-700 text-sm leading-relaxed">
+                By being passionate and proactive, we prevent unsafe acts and incidents, ensuring we deliver quality
+                services that meet and exceed client expectations.
+              </p>
+            </motion.div>
+
+            {/* Right: Image with diagonal overlay */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <div
+                className="relative overflow-hidden rounded-sm"
+                style={{ clipPath: "polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%)" }}
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
+                  alt="Our Commitments"
+                  className="w-full h-72 object-cover"
+                />
+              </div>
+              <div
+                className="absolute bottom-0 right-0 w-24 h-24"
+                style={{ background: "#0D2244", clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PARTNER CTA BANNER ──────────────────────────────────────────── */}
+      <section style={{ backgroundColor: "#0D2244" }} className="py-14">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
+              Partner with Multi Support General Contracting Company
+            </h2>
+            <p className="text-blue-300 text-sm">
+              Experience excellence in construction with our commitment to safety, quality, and sustainability.
+            </p>
+          </div>
+          <div className="flex gap-4 shrink-0">
+            <button
+              style={{ backgroundColor: "#7BC242" }}
+              onClick={() => scrollTo("#contact")}
+              className="text-white font-semibold px-6 py-3 rounded hover:opacity-90 transition-opacity text-sm whitespace-nowrap"
+            >
+              Get in Touch
+            </button>
+            <button
+              onClick={() => scrollTo("#services")}
+              className="text-white font-semibold px-6 py-3 rounded border border-white hover:bg-white hover:text-blue-900 transition-colors text-sm whitespace-nowrap flex items-center gap-1"
+            >
+              Our Services <ExternalLink className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FOOTER ──────────────────────────────────────────────────────── */}
+      <footer style={{ backgroundColor: "#111827" }} className="pt-12 pb-6">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+            {/* Logo */}
+            <div className="md:col-span-1">
+              <img
+                src="/ms-logo.png"
+                alt="Multi Support"
+                className="h-16 w-auto object-contain bg-white rounded px-2 py-1 mb-4"
+              />
             </div>
-            
+
+            {/* Quick Links */}
             <div>
-              <h4 className="font-bold text-lg mb-6 text-foreground">Quick Links</h4>
-              <ul className="space-y-3">
-                {navLinks.map((link) => (
-                  <li key={link.name}>
-                    <button 
-                      onClick={() => scrollTo(link.href)}
-                      className="text-muted-foreground hover:text-primary transition-colors text-sm"
+              <h4 className="font-semibold mb-4" style={{ color: "#7BC242" }}>Quick links</h4>
+              <ul className="space-y-2">
+                {[
+                  { label: "About us", href: "#about" },
+                  { label: "Contact us", href: "#contact" },
+                  { label: "Services", href: "#services", badge: true },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <button
+                      onClick={() => scrollTo(item.href)}
+                      className="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2"
                     >
-                      {link.name}
+                      {item.label}
+                      {item.badge && (
+                        <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">Trending</span>
+                      )}
                     </button>
                   </li>
                 ))}
               </ul>
             </div>
 
+            {/* Popular Links */}
             <div>
-              <h4 className="font-bold text-lg mb-6 text-foreground">Services</h4>
-              <ul className="space-y-3">
-                {["Land Transport", "Logistics", "Civil Works", "Mechanical", "CCTV Systems"].map((service) => (
-                  <li key={service}>
-                    <a href="#services" className="text-muted-foreground hover:text-primary transition-colors text-sm">
-                      {service}
-                    </a>
+              <h4 className="font-semibold mb-4" style={{ color: "#7BC242" }}>Popular links</h4>
+              <ul className="space-y-2">
+                {[
+                  { label: "Manpower", href: "#services" },
+                  { label: "Get quote", href: "#contact", ext: true },
+                  { label: "Company Profile", href: "#", download: true },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <button
+                      onClick={() => scrollTo(item.href)}
+                      className="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-1"
+                    >
+                      {item.label}
+                      {item.ext && <ExternalLink className="h-3 w-3" />}
+                      {item.download && <Download className="h-3 w-3" />}
+                    </button>
                   </li>
                 ))}
               </ul>
             </div>
+
+            {/* Resources */}
+            <div>
+              <h4 className="font-semibold mb-4" style={{ color: "#7BC242" }}>Resources</h4>
+              <ul className="space-y-2">
+                {["Help", "Supports"].map((item) => (
+                  <li key={item}>
+                    <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-1">
+                      {item} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {/* Social Icons */}
+              <div className="flex gap-3 mt-4">
+                {[Facebook, Instagram, Twitter, Linkedin, Youtube].map((Icon, i) => (
+                  <a key={i} href="#" className="text-gray-400 hover:text-white transition-colors">
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <p>© {new Date().getFullYear()} Multi Support General Contracting Company. All rights reserved. CR: 7053368804</p>
-            <div className="flex gap-6">
-              <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
-            </div>
+          {/* Bottom bar */}
+          <div className="border-t border-gray-700 pt-6 flex flex-col md:flex-row items-center justify-between gap-2 text-gray-500 text-xs">
+            <span>Copyrights {new Date().getFullYear()} Multi Support General Contracting Company.</span>
+            <span>CR: 7053368804 | VAT: 314562192100003</span>
           </div>
         </div>
       </footer>
